@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/elohimcode/modulr/internal/cli"
+	"github.com/elohimcode/femora/internal/cli"
 )
 
 func main() {

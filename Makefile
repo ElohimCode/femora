@@ -2,7 +2,7 @@
 
 build:
 	mkdir -p bin
-	go build -trimpath -ldflags="-s -w" -o bin/modulr ./cmd/modulr
+	go build -trimpath -ldflags="-s -w" -o bin/femora ./cmd/femora
 
 test:
 	go test ./...

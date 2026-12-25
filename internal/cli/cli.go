@@ -11,9 +11,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/elohimcode/modulr/internal/generate"
-	"github.com/elohimcode/modulr/internal/project"
-	"github.com/elohimcode/modulr/internal/prompt"
+	"github.com/elohimcode/femora/internal/generate"
+	"github.com/elohimcode/femora/internal/project"
+	"github.com/elohimcode/femora/internal/prompt"
 )
 
 const version = "0.1.0"
@@ -55,20 +55,20 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 }
 
 func usage(w io.Writer) {
-	fmt.Fprint(w, `modulr — framework-aware frontend architecture generator
+	fmt.Fprint(w, `femora — framework-aware frontend architecture generator
 
 Usage:
-  modulr init [flags]                 Initialize architecture in a project or create a new one
-  modulr module add <name> [flags]    Generate a feature module
-  modulr add <name> [flags]           Alias for module add
-  modulr table init [flags]           Generate the shared, generic DataTable starter
+  femora init [flags]                 Initialize architecture in a project or create a new one
+  femora module add <name> [flags]    Generate a feature module
+  femora add <name> [flags]           Alias for module add
+  femora table init [flags]           Generate the shared, generic DataTable starter
 
 Commands:
   init       Detect an existing project or scaffold a new Vite, Next.js, or TanStack Start app.
   module     Generate client/server/common module structure.
   table      Generate a minimal strongly typed shared DataTable starter.
 
-Run `+"`modulr <command> --help`"+` for command flags.
+Run `+"`femora <command> --help`"+` for command flags.
 `)
 }
 
@@ -86,8 +86,8 @@ func parseCommon(name string, args []string, defaults commonFlags) (*flag.FlagSe
 	fs.BoolVar(&f.structureOnly, "structure-only", false, "create directories only")
 	// The standard flag package stops parsing at the first positional
 	// argument. Reorder known flags so both of these remain valid:
-	//   modulr module add announcements --boilerplate --yes
-	//   modulr module add --boilerplate --yes announcements
+	//   femora module add announcements --boilerplate --yes
+	//   femora module add --boilerplate --yes announcements
 	if err := fs.Parse(reorderCommonFlags(args)); err != nil {
 		return nil, nil, err
 	}
@@ -266,7 +266,7 @@ func runModule(ctx context.Context, args []string, streams IO) error {
 			commandHelp(streams.Out, "module")
 			return nil
 		}
-		return errors.New("usage: modulr module add <name> [flags]")
+		return errors.New("usage: femora module add <name> [flags]")
 	}
 	if wantsHelp(args[1:]) {
 		commandHelp(streams.Out, "module add")
@@ -277,7 +277,7 @@ func runModule(ctx context.Context, args []string, streams IO) error {
 		return err
 	}
 	if fs.NArg() != 1 {
-		return errors.New("usage: modulr module add <name> [flags]")
+		return errors.New("usage: femora module add <name> [flags]")
 	}
 	name, err := project.ValidateModuleName(fs.Arg(0))
 	if err != nil {
@@ -308,7 +308,7 @@ func runTable(ctx context.Context, args []string, streams IO) error {
 			commandHelp(streams.Out, "table")
 			return nil
 		}
-		return errors.New("usage: modulr table init [flags]")
+		return errors.New("usage: femora table init [flags]")
 	}
 	if wantsHelp(args[1:]) {
 		commandHelp(streams.Out, "table init")
@@ -381,5 +381,5 @@ func wantsHelp(args []string) bool {
 }
 
 func commandHelp(w io.Writer, command string) {
-	fmt.Fprintf(w, "Usage: modulr %s [flags]\n\nFlags:\n  --dir <path>             Project directory (default: .)\n  --framework <name>       auto, vite, next, tanstack\n  --package-manager <pm>   npm, pnpm, yarn, bun (new projects)\n  --boilerplate            Generate starter source files\n  --structure-only         Generate directories only\n  --yes                    Accept defaults without prompting\n  --dry-run                Preview generated paths\n  --force                  Overwrite existing generated files\n  -h, --help               Show this help\n", command)
+	fmt.Fprintf(w, "Usage: femora %s [flags]\n\nFlags:\n  --dir <path>             Project directory (default: .)\n  --framework <name>       auto, vite, next, tanstack\n  --package-manager <pm>   npm, pnpm, yarn, bun (new projects)\n  --boilerplate            Generate starter source files\n  --structure-only         Generate directories only\n  --yes                    Accept defaults without prompting\n  --dry-run                Preview generated paths\n  --force                  Overwrite existing generated files\n  -h, --help               Show this help\n", command)
 }

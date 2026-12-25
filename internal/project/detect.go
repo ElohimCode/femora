@@ -44,7 +44,7 @@ func Detect(root string, override Framework) (Info, error) {
 	b, err := os.ReadFile(filepath.Join(abs, "package.json"))
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
-			return Info{}, fmt.Errorf("%s does not contain package.json; run `modulr init` first", abs)
+			return Info{}, fmt.Errorf("%s does not contain package.json; run `femora init` first", abs)
 		}
 		return Info{}, fmt.Errorf("read package.json: %w", err)
 	}
