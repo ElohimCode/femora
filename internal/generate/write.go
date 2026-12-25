@@ -64,7 +64,7 @@ func Apply(root string, files []File, opts Options) (Result, error) {
 			return result, fmt.Errorf("create directory for %s: %w", clean, err)
 		}
 		// Write to a temporary sibling then rename, so readers never see a partial file.
-		tmp, err := os.CreateTemp(filepath.Dir(full), ".modulr-*")
+		tmp, err := os.CreateTemp(filepath.Dir(full), ".femora-*")
 		if err != nil {
 			return result, fmt.Errorf("create temporary file for %s: %w", clean, err)
 		}
