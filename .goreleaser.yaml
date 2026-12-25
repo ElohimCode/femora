@@ -2,15 +2,9 @@ version: 2
 
 project_name: femora
 
-before:
-  hooks:
-    - go mod tidy
-
 builds:
   - id: femora
-
     main: ./cmd/femora
-
     binary: femora
 
     env:
